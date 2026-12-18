@@ -424,7 +424,7 @@ impl WprsServerState {
                         i32::try_from(delay).location(loc!())?,
                     );
                 },
-                RepeatInfo::Disable => {},
+                RepeatInfo::Disable => keyboard.change_repeat_info(0, 0),
             },
             KeyboardEvent::Keymap(keymap) => keyboard
                 .set_keymap_from_string(self, keymap)
